@@ -136,3 +136,83 @@ body>footer .logo{font-size:23px}
 .hero .headline-highlight{display:inline-block;background:var(--lime);line-height:.95;padding:.06em .025em .1em;margin:0 -.025em .04em}
 
 .built-credit{font-size:12px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}.built-credit:hover{color:var(--blue)}
+
+/* Fluid layouts for iPhone Duo outer, inner, and split-window viewports. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0}
+.search:focus-within{outline:2px solid var(--blue);outline-offset:5px}
+@supports not (grid-template-rows:subgrid){
+ .card{display:flex;flex-direction:column;grid-row:auto}
+ .card a.shop{margin-top:auto;align-self:stretch}
+}
+@media(max-width:1000px){
+ .card-description,.episode-quote p,.card .tank-story{font-size:1rem;line-height:1.6}
+ .card-description{max-width:none}
+ .card a.shop{font-size:1rem;min-height:48px}
+ .investor strong{font-size:.875rem;overflow-wrap:anywhere}
+ .investor small{font-size:.75rem;line-height:1.4}
+ .shark-filter button{font-size:.875rem;min-height:44px;padding:10px 13px}
+ .search{max-width:none;flex:1 1 230px;min-height:44px}
+ .search input{font-size:1rem;width:100%;min-height:44px}
+ .about .about-intro{white-space:normal;font-size:1rem;line-height:1.6}
+ .about .disclosure,details{font-size:.875rem;line-height:1.6}
+ .about details p{font-size:1rem}
+ footer{flex-wrap:wrap;gap:18px}
+ footer>span{font-size:.75rem;line-height:1.5}
+ .built-credit{font-size:.875rem;display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:680px){
+ header{gap:12px;padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
+ header .logo{font-size:clamp(18px,5.4vw,25px)}
+ .explore{font-size:.75rem;min-height:44px;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+ .explore span{margin-left:0}
+ .hero-bottom{flex-wrap:wrap;min-height:110px;padding-right:95px;gap:12px}
+ .hero-bottom p{font-size:.875rem}
+ .round-link{width:44px;height:44px;flex-shrink:0;margin:0}
+ .burst{top:auto;bottom:5px}
+ .ticker-toggle{width:44px;height:44px;right:6px;font-size:14px;box-shadow:0 0 0 3px var(--lime)}
+ .category-list{padding:3px 0 7px;scroll-padding-inline:12px;-webkit-overflow-scrolling:touch}
+ .category-list button{flex:0 0 auto;min-height:44px;font-size:.875rem;padding:10px 14px}
+ .tools{gap:16px}
+ .shark-filter{gap:6px}
+ .sample-note{font-size:.75rem;line-height:1.5;flex-wrap:wrap;gap:4px 12px}
+ .feed-heading{gap:12px;align-items:center}
+ .feed-heading h2{font-size:clamp(27px,5.2vw,35px)}
+ .feed-heading #count{font-size:.75rem;letter-spacing:.5px}
+ .card{padding:16px}
+ .card h3{font-size:2rem;overflow-wrap:anywhere}
+ .product-visual{height:220px}
+ .investor{gap:10px;min-height:44px}
+ .investor .shark-seal{width:40px;height:40px}
+ .episode-quote,.card .tank-story{padding-left:12px}
+ .end-note{flex-wrap:wrap}
+ .end-note>a{font-size:.875rem;min-height:44px;display:flex;align-items:center}
+ .about{padding-bottom:max(35px,env(safe-area-inset-bottom))}
+ body>footer{padding-bottom:max(25px,env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .card:nth-child(odd){border-right:0}
+ .product-visual{height:clamp(220px,70vw,310px)}
+ .hero-bottom{padding-right:0;padding-top:90px;min-height:0;align-items:center}
+ .burst{top:0;bottom:auto}
+ .hero-bottom p{max-width:calc(100% - 60px)}
+}
+@media(max-height:450px) and (max-width:1000px){
+ header{height:56px}
+ html{scroll-padding-top:64px}
+ .hero{padding-top:16px;padding-bottom:20px}
+ .hero h1{margin-top:22px}
+ .side-inner{top:76px}
+}
+@media(hover:none){
+ .card:hover .product-visual img{transform:none}
+ .card:hover a.shop{background:var(--lime);color:var(--ink);transform:none;box-shadow:2px 2px 0 var(--ink)}
+ .card:hover .product-visual::after,.card:hover a.shop::after,.card:hover .seal-glint{animation:none}
+}
+@media(max-width:1000px){
+ .category-list button{font-size:.875rem;min-height:44px}
+ header .logo,.explore{min-height:44px;display:inline-flex;align-items:center}
+ .ticker-toggle{width:44px;height:44px;font-size:14px}
+ .about summary{min-height:44px;padding-block:10px}
+}

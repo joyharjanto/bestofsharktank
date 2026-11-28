@@ -33,3 +33,7 @@ The homepage has an ItemList describing the same 18 products visible to visitors
 robots.txt already permits all crawlers, including search crawlers such as OAI-SearchBot and Claude-SearchBot. Fetching with a crawler user-agent checks the public HTTP response but does not prove how a real crawler IP is handled by Cloudflare. If Search Console or crawler logs report access failures, inspect Cloudflare bot/WAF settings.
 
 No special AI file, fabricated ratings, prices, reviews, or claims of official affiliation were added. Google says ordinary search eligibility and helpful content remain the foundation for AI features; llms.txt is not required. Visibility or citations in third-party AI systems are never guaranteed. Submit the updated sitemap in Google Search Console and Bing Webmaster Tools once ownership is verified.
+
+## Link sharing previews
+
+The homepage and guide include Open Graph image tags and X/Twitter large-image card tags in the initial HTML. The shared asset is dist/assets/social-preview-20261127.png, a 1200×630 PNG. Run scripts/build-social-preview.py with Pillow and macOS Impact/Arial fonts to regenerate it. scripts/build-seo.cjs maintains the tags on both pages. Use a new asset filename when changing the image; social platforms can cache existing page previews independently of the website.

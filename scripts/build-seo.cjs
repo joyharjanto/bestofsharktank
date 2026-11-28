@@ -29,6 +29,22 @@ console.log(`Pre-rendered ${cards.length} product cards into index.html.`);
 
 const base = 'https://thebestofsharktank.com';
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
+const previewImage = base + '/assets/social-preview-20261127.png';
+function socialTags(title, description) {
+  return `<!-- Social preview -->
+<meta property="og:image" content="${previewImage}">
+<meta property="og:image:secure_url" content="${previewImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Best of Shark Tank. You have yourself a deal. Orange background with a yellow highlight and sparkles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(title)}">
+<meta name="twitter:description" content="${escape(description)}">
+<meta name="twitter:image" content="${previewImage}">
+<meta name="twitter:image:alt" content="Best of Shark Tank. You have yourself a deal.">
+<!-- /Social preview -->`;
+}
 const list = {
   '@type': 'ItemList', '@id': base + '/#catalog',
   name: 'Best of Shark Tank product edit', numberOfItems: products.length,
@@ -36,6 +52,8 @@ const list = {
     name: p.name, description: p.description, url: `${base}/#product-${p.id}`}))
 };
 let homepage = fs.readFileSync(file, 'utf8');
+homepage = homepage.replace(/<!-- Social preview -->[\s\S]*?<!-- \/Social preview -->/, '');
+homepage = homepage.replace('</head>', socialTags('Best of Shark Tank | Shark Tank Products on Amazon', 'An independent edit of Shark Tank products, the Sharks, and the stories behind each find. Shop the discoveries on Amazon.') + '</head>');
 homepage = homepage.replace(/<script id="catalog-schema" type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 homepage = homepage.replace('</head>', `<script id="catalog-schema" type="application/ld+json">${json({'@context': 'https://schema.org', ...list})}</script></head>`);
 fs.writeFileSync(file, homepage);
@@ -53,7 +71,7 @@ const guideSchema = {'@context': 'https://schema.org', '@type': 'CollectionPage'
 const entries = products.map(p => `<section id="${escape(p.id)}"><p class="category">${escape(p.category)}</p><h2>${escape(p.name)}</h2><p>${escape(p.description)}</p><p>${escape(p.sharkLabel || (p.sharks.length > 1 ? 'THE INVESTING SHARKS' : 'THE INVESTING SHARK'))}: ${escape(p.shark)}</p>${p.story ? `<p>${escape(p.story)}</p>` : ''}<p><a href="/#product-${escape(p.id)}">View in the edit</a> · <a href="${escape(p.affiliateUrl)}" rel="sponsored noopener" target="_blank">Shop on Amazon</a></p></section>`).join('\n');
 const styles = `:root{color-scheme:light}*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f6ed;color:#20221d;font:18px/1.65 system-ui,sans-serif}header{padding:20px max(5vw,20px);border-bottom:1px solid}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #2849dc;outline-offset:5px}header a{display:inline-flex;min-height:44px;align-items:center;font-weight:900;text-decoration:none}main{max-width:920px;margin:auto;padding:48px max(5vw,20px)}h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.04em}h2{font-size:26px;line-height:1.2}h3{font-size:21px}.intro{background:#e9ff68;padding:24px}.category{font-size:14px;text-transform:uppercase;letter-spacing:.08em}nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:32px 0}nav a{display:inline-flex;min-height:44px;align-items:center}section{border-top:1px solid #cccabf;padding:24px 0;scroll-margin-top:24px}footer{padding:24px max(5vw,20px);background:#2849dc;color:white;font-size:16px}footer p{max-width:920px;margin:auto}section p a{display:inline-block;min-height:44px;padding-block:7px}`;
 const analytics = homepage.match(/<script>\n\/\/ The public project token[\s\S]*?<\/script>/)?.[0] || '';
-const guide = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shark Tank Product Guide | Best of Shark Tank</title><meta name="description" content="Explore the 18 products in Best of Shark Tank, their listed Shark associations, and how this independent Amazon affiliate edit works."><link rel="canonical" href="${base}/guide/"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">${json(guideSchema)}</script><style>${styles}</style>${analytics}</head><body><header><a href="/">BEST OF SHARK TANK</a></header><main><p class="category">THE INDEPENDENT SHARK TANK EDIT</p><h1>Shark Tank product guide</h1><div class="intro"><p>Explore the ${products.length} finds in the edit, from home upgrades and kitchen tools to things to wear, make, and take along.</p><p>By <a href="https://x.com/joygracia">Joy</a>. Brand associations describe the catalog’s Shark Tank connection; they do not imply sponsorship or a guaranteed completed investment.</p></div><nav aria-label="Products in this guide">${products.map(p => `<a href="#${escape(p.id)}">${escape(p.name)}</a>`).join('')}</nav>${entries}<section id="questions"><h2>About the edit</h2>${questions.map(([q,a]) => `<h3>${escape(q)}</h3><p>${escape(a)}</p>`).join('')}</section><p><a href="/#finds">Explore the full edit</a></p></main><footer><p>As an Amazon Associate I earn from qualifying purchases. Best of Shark Tank is an independent edit and is not affiliated with Shark Tank, ABC, Amazon, or any investor.</p></footer></body></html>`;
+const guide = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shark Tank Product Guide | Best of Shark Tank</title><meta name="description" content="Explore the 18 products in Best of Shark Tank, their listed Shark associations, and how this independent Amazon affiliate edit works."><link rel="canonical" href="${base}/guide/"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">${json(guideSchema)}</script><meta property="og:type" content="website"><meta property="og:site_name" content="Best of Shark Tank"><meta property="og:title" content="Shark Tank Product Guide | Best of Shark Tank"><meta property="og:description" content="Explore the 18 finds in the independent Shark Tank edit."><meta property="og:url" content="${base}/guide/">${socialTags("Shark Tank Product Guide | Best of Shark Tank", "Explore the 18 finds in the independent Shark Tank edit.")}<style>${styles}</style>${analytics}</head><body><header><a href="/">BEST OF SHARK TANK</a></header><main><p class="category">THE INDEPENDENT SHARK TANK EDIT</p><h1>Shark Tank product guide</h1><div class="intro"><p>Explore the ${products.length} finds in the edit, from home upgrades and kitchen tools to things to wear, make, and take along.</p><p>By <a href="https://x.com/joygracia">Joy</a>. Brand associations describe the catalog’s Shark Tank connection; they do not imply sponsorship or a guaranteed completed investment.</p></div><nav aria-label="Products in this guide">${products.map(p => `<a href="#${escape(p.id)}">${escape(p.name)}</a>`).join('')}</nav>${entries}<section id="questions"><h2>About the edit</h2>${questions.map(([q,a]) => `<h3>${escape(q)}</h3><p>${escape(a)}</p>`).join('')}</section><p><a href="/#finds">Explore the full edit</a></p></main><footer><p>As an Amazon Associate I earn from qualifying purchases. Best of Shark Tank is an independent edit and is not affiliated with Shark Tank, ABC, Amazon, or any investor.</p></footer></body></html>`;
 fs.mkdirSync(path.join(dist, 'guide'), {recursive: true});
 fs.writeFileSync(path.join(dist, 'guide/index.html'), guide);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${base}/</loc></url><url><loc>${base}/guide/</loc></url></urlset>\n`);

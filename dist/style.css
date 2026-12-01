@@ -326,3 +326,72 @@ body{min-width:0}
 @media(max-width:1023px){
  .tools{padding-top:24px}
 }
+
+/* Center the marquee in a fixed-height strip and loop two identical groups. */
+.ticker{display:flex;align-items:center;height:72px;min-height:72px;padding:0;overflow:hidden}
+.ticker>div.ticker-track{height:100%;align-items:center;gap:0;margin:0;padding:0;width:max-content;animation:shark-scroll 100s linear infinite;transform:translate3d(0,0,0)}
+.ticker-group{display:flex;align-items:center;height:100%;gap:0;margin:0;padding:0;flex-shrink:0}
+.ticker-quote{height:100%;display:flex;align-items:center;gap:14px;padding:0 26px;line-height:1}
+.ticker-words{display:block;font-size:25px;line-height:1}
+.ticker-quote img{width:40px;height:40px;flex-shrink:0}
+.ticker-toggle{right:14px;top:50%;width:40px;height:40px;transform:translateY(-50%);font-size:14px;box-shadow:0 0 0 8px var(--lime)}
+@keyframes shark-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.ticker.paused .ticker-track{animation-play-state:paused}
+
+/* Reference-inspired finds: image, benefits, boxed Shark story, and buy link. */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:0 4% 36px;align-items:stretch}
+.card,.card.reveal{display:grid;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px;min-width:0;padding:18px;background:#fffefa;border:2px solid var(--blue);opacity:1;transform:none;box-shadow:none}
+.card:nth-child(odd){border:2px solid var(--blue)}
+.card.hidden{display:none}
+.card>a.product-link{display:contents}
+.product-visual{grid-column:1;grid-row:1;height:180px;margin:0;border:0;background:var(--bg);overflow:hidden}
+.product-visual>img{width:100%;height:100%;max-height:100%;padding:10px;object-fit:contain;mix-blend-mode:multiply}
+.product-copy{grid-column:1;grid-row:2;min-width:0}
+.card h3{font:800 italic 30px/1.02 'Barlow Condensed',sans-serif;letter-spacing:-.3px;white-space:normal;overflow-wrap:anywhere;margin:0 0 12px;color:var(--ink)}
+.product-benefits{margin:0;padding-left:18px;font-size:16px;line-height:1.5}
+.product-benefits li+li{margin-top:4px}
+.card>a.shark-note{grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column;align-self:center;align-items:stretch;height:auto;min-width:0;padding:13px 12px;border:2px dashed var(--orange);text-decoration:none;color:inherit;background:#fffefa;gap:14px}
+.card .episode-quote{display:block;margin:0;padding:0;border:0}
+.card .episode-quote p{font:italic 17px/1.45 'DM Sans',sans-serif;margin:0;overflow-wrap:normal}
+.card .tank-story{display:block;font-size:14px;line-height:1.5;padding:0;margin:0;border:0}
+.card .investor{display:flex;align-items:center;border:0;min-height:30px;padding:0;gap:7px;min-width:0}
+.investor .shark-badges{position:static;display:flex;flex-shrink:0;gap:0;filter:none;align-items:center}
+.investor .shark-seal{width:28px;height:28px}
+.investor .shark-seal+.shark-seal{margin-left:-8px}
+.investor-name{min-width:0}
+.card .investor strong{display:block;font-size:12px;font-weight:500;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.card .investor small{display:none}
+.card:has(.sad-shark-seal) .investor small{display:block;font-size:11px;font-weight:700;line-height:1.35;color:var(--ink)}
+.card:has(.sad-shark-seal) .investor strong{display:none}
+.card>a.shop{grid-column:1 / -1;grid-row:3;position:relative;inset:auto;align-self:end;display:flex;align-items:center;justify-content:center;width:100%;height:auto;min-height:48px;padding:10px 14px;margin:4px 0 0;border:2px solid var(--ink);border-radius:999px;background:var(--lime);color:var(--ink);box-shadow:none;font:800 italic 23px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.2px}
+.card>a.shop::before{content:none}
+.card:hover a.shop,.card:focus-within a.shop{background:var(--lime);color:var(--ink);box-shadow:none;transform:none}
+.card>a.shop:hover,.card>a.shop:focus-visible{background:var(--blue);color:white;transform:translateY(-2px);box-shadow:0 3px 0 var(--ink)}
+.card a.product-link:hover h3{color:var(--blue)}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+ .ticker{display:flex}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .product-visual{height:170px}
+ .card h3{font-size:30px}
+}
+@media(min-width:1680px) and (hover:hover) and (pointer:fine){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){
+ .ticker{height:64px;min-height:64px}
+ .ticker-quote{padding-inline:20px;gap:12px}
+ .ticker-words{font-size:21px}
+ .ticker-quote img{width:36px;height:36px}
+ .ticker-toggle{width:44px;height:44px;right:10px}
+ .grid{grid-template-columns:minmax(0,1fr);padding-inline:5%;gap:22px}
+ .card,.card:nth-child(odd){padding:16px;gap:12px}
+ .product-visual{height:170px}
+ .card h3{font-size:30px}
+ .card .episode-quote p{font-size:16px;line-height:1.45}
+ .product-benefits{font-size:16px;line-height:1.45}
+ .card>a.shark-note{padding:12px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker>div.ticker-track{animation:none;transform:none}
+ .ticker{overflow-x:auto}
+ .ticker-group[aria-hidden=true]{display:none}
+ .card>a.shop:hover{transform:none;box-shadow:none}
+}

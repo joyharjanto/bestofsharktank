@@ -22,5 +22,17 @@
   "spatty": {
     "affiliateUrl": "https://link.amazon/B0hnejXxp",
     "source": "https://thespatty.com/pages/shark-tank"
+  },
+  "plufl": {
+    "affiliateUrl": "https://link.amazon/B09za5SOu",
+    "source": "https://www.sharktankblog.com/business/plufl/",
+    "imageSource": "https://cdn.shopify.com/s/files/1/0650/9068/3106/files/PL-OG-B_PDP_Image1_rounded_shopify.png?v=1783107975&width=800",
+    "productSource": "https://weareplufl.com/products/plufl-the-dog-bed-for-humans"
+  },
+  "glowrecipe": {
+    "affiliateUrl": "https://link.amazon/B09OwkrSW",
+    "source": "https://www.sharktankblog.com/business/glow-recipe/",
+    "imageSource": "https://m.media-amazon.com/images/I/61e5JrJ-tCL._AC_AIweblab1392912,T3_SF1358,1358_PQ60_.jpg?aicid=detailPage-mediaBlock",
+    "productSource": "https://www.amazon.com/dp/B0DZ7BV929"
   }
 }

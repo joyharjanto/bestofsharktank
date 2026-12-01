@@ -1,0 +1,49 @@
+# Best of Shark Tank
+
+> An independent shopping edit of products and brands featured on Shark Tank, with Amazon affiliate links, brand context, and holiday gift ideas.
+
+Built by Joy. This site is an affiliate publisher, not a retailer or an official Shark Tank store. Products include later releases from brands that appeared on the show. An on-air offer does not necessarily become an investment. Prices, stock, delivery, and exact variants must be checked on Amazon.
+
+## Shopping guides
+
+- [Full product guide](https://thebestofsharktank.com/guide/): 20 products, descriptions, Shark associations, and brand context.
+- [Holiday gift guide](https://thebestofsharktank.com/holiday-gifts/): Christmas gifts, stocking stuffers, kitchen gifts, cozy gifts, self-care presents, and hobby kits.
+- [Holiday guide in Markdown](https://thebestofsharktank.com/holiday-gifts/index.md): Plain-text version of the same gift ideas.
+- [Product catalog in Markdown](https://thebestofsharktank.com/catalog.md): Complete catalog with photos, product context, and original Amazon affiliate links.
+
+## Gift categories
+
+- [Small gift ideas and stocking stuffers](https://thebestofsharktank.com/holiday-gifts/#stocking-stuffers): For a useful little gift, look at compact cleaning tools, socks, and spatulas. Check the listing dimensions and price before choosing something for a stocking.
+- [Kitchen gifts for home cooks and meal preppers](https://thebestofsharktank.com/holiday-gifts/#kitchen-gifts): Match the gift to their routine: Souper Cubes for portioning meals, Polygons for measuring, and Frywall for stovetop cooking.
+- [Cozy Christmas gifts and winter comforts](https://thebestofsharktank.com/holiday-gifts/#cozy-gifts): The Comfy is a wearable blanket; Plufl is a human-sized dog bed. Choose a wearable gift for lounging or a larger floor bed for someone with space to curl up.
+- [Practical gifts for the person who has everything](https://thebestofsharktank.com/holiday-gifts/#practical-gifts): Start with an everyday annoyance: a gap between car seats, a visiting bug, a messy cleaning cabinet, or a phone that needs a charging spot.
+- [Self-care gifts, skincare sets, and creative hobbies](https://thebestofsharktank.com/holiday-gifts/#self-care-gifts): Glow Recipe offers a travel-size toner and serum duo; The Woobles is a beginner crochet kit. Choose skincare around the recipient’s own preferences, or a craft kit for someone who wants a small project.
+- [Fitness gifts and travel gift ideas](https://thebestofsharktank.com/holiday-gifts/#active-travel-gifts): Bala Bangles add wearable resistance, Sand Cloud offers a towel for outings, and LARQ is a bottle option. Check the specific model and materials in each listing.
+
+## Products
+
+- [SCRUB DADDY](https://thebestofsharktank.com/guide/#scrub): A smiley little upgrade for your sink-side routine.
+- [SQUATTY POTTY](https://thebestofsharktank.com/guide/#squatty): A little lift for your daily bathroom ritual.
+- [POLYGONS](https://thebestofsharktank.com/guide/#polygons): Measuring spoons with a clever fold. More room for the good stuff.
+- [DROP STOP](https://thebestofsharktank.com/guide/#drop): For the things that always disappear between your car seats.
+- [BLUELAND](https://thebestofsharktank.com/guide/#blueland): A fresh take on the cleaning cabinet. Refill. Repeat.
+- [SOUPER CUBES](https://thebestofsharktank.com/guide/#souper): A little freezer organization. A lot of future-you gratitude.
+- [FRYWALL](https://thebestofsharktank.com/guide/#frywall): Keep the cooking in the pan. Give your stovetop a break.
+- [CUP A BUG](https://thebestofsharktank.com/guide/#bug): An uninvited guest? Meet your catch-and-release companion.
+- [THE COMFY](https://thebestofsharktank.com/guide/#comfy): Your staying-in era has a uniform. This is it.
+- [BALA BANGLES](https://thebestofsharktank.com/guide/#bala): A little extra weight. A very good reason to move.
+- [BOMBAS](https://thebestofsharktank.com/guide/#bombas): The small wardrobe detail that deserves a little more attention.
+- [SAND CLOUD](https://thebestofsharktank.com/guide/#sand): A towel, a little sunshine, and absolutely nowhere to be.
+- [THE WOOBLES](https://thebestofsharktank.com/guide/#woobles): Your next tiny obsession. Crochet a penguin, one happy stitch at a time.
+- [STASHER](https://thebestofsharktank.com/guide/#stasher): Pack it. Snack it. Use it again. A fresh little take on food storage.
+- [RING CAR ALARM](https://thebestofsharktank.com/guide/#ring): A little extra peace of mind for your parked-car era.
+- [PHONESOAP 3](https://thebestofsharktank.com/guide/#phonesoap): A charging break with a clean twist. Give your phone its own little spa.
+- [LARQ PUREVIS 2](https://thebestofsharktank.com/guide/#larq): Hydration, upgraded. A self-cleaning bottle for your daily sip ritual.
+- [SPATTY DADDY](https://thebestofsharktank.com/guide/#spatty): Get every last little bit. Tiny spatulas, deeply satisfying results.
+- [PLUFL](https://thebestofsharktank.com/guide/#plufl): A human-sized dog bed. Your next nap has a new favorite spot.
+- [GLOW RECIPE](https://thebestofsharktank.com/guide/#glowrecipe): The Glass Skin Essentials duo: a little watermelon-powered ritual for your skincare shelf.
+
+## Optional
+
+- [Sitemap](https://thebestofsharktank.com/sitemap.xml): Public HTML pages.
+- [Full text](https://thebestofsharktank.com/llms-full.txt): Catalog and holiday guide combined.

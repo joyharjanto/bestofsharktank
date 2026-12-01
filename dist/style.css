@@ -414,3 +414,41 @@ body{min-width:0}
 .card>a.shark-note{grid-column:1;grid-row:3;align-self:stretch;justify-content:space-between;gap:14px;padding:16px}
 .card>a.shop{grid-column:1;grid-row:4}
 @media(max-width:680px){.card .product-visual{height:220px}.card>a.shark-note{padding:16px}}
+
+/* A split-screen product spotlight with the Shark as the signature. */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card,.card.reveal,.card:nth-child(odd){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto 1fr auto;gap:0;padding:0;border:0;border-radius:22px;background:var(--blue);color:#fff;overflow:hidden;min-height:360px}
+.card .product-visual{grid-column:1;grid-row:1 / 4;height:100%;min-height:360px;margin:0;align-self:stretch}
+.card .product-visual>img{padding:18px}
+.card .product-copy{grid-column:2;grid-row:1;padding:24px 22px 16px}
+.card h3{font-size:36px;line-height:1;color:var(--lime);margin-bottom:14px}
+.card a.product-link:hover h3{color:#fff}
+.card .product-benefits{font-size:14px;line-height:1.5;padding-left:17px}
+.card>a.shark-note{grid-column:2;grid-row:2;align-self:start;justify-content:flex-start;gap:14px;margin:0;padding:0 22px 20px;background:transparent;box-shadow:none;color:#fff}
+.card .episode-quote p,.card .tank-story{font-size:13px;line-height:1.5;color:#fff;opacity:.9}
+.card .investor{gap:10px;min-height:48px}
+.card .investor .shark-seal{width:48px;height:48px}
+.card .investor strong{font-size:17px;line-height:1.25;font-weight:700;color:var(--lime)}
+.card:has(.sad-shark-seal) .investor small{color:var(--lime);font-size:15px}
+.card>a.shop{grid-column:2;grid-row:3;align-self:end;width:auto;margin:0 22px 24px;padding:12px 14px;border:0;border-radius:0;box-shadow:none;font-size:13px;background:var(--lime);color:var(--ink)}
+.card:hover a.shop,.card:focus-within a.shop{box-shadow:none}
+.card>a.shop:hover,.card>a.shop:focus-visible{background:#fff;color:var(--blue);transform:none;box-shadow:none}
+@media(min-width:1900px) and (hover:hover) and (pointer:fine){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1023px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+ .grid{gap:22px}
+ .card,.card.reveal,.card:nth-child(odd){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:16px;min-height:340px;padding:0;gap:0}
+ .card .product-visual{height:100%;min-height:340px}
+ .card .product-visual>img{padding:10px}
+ .card .product-copy{padding:20px 14px 14px}
+ .card h3{font-size:29px;margin-bottom:12px}
+ .card .product-benefits{font-size:12px;line-height:1.45;padding-left:14px}
+ .card>a.shark-note{padding:0 14px 16px;gap:12px}
+ .card .episode-quote p,.card .tank-story{font-size:12px;line-height:1.45}
+ .card .investor .shark-seal{width:40px;height:40px}
+ .card .investor{gap:8px;min-height:40px}
+ .card .investor strong{font-size:15px}
+ .card:has(.sad-shark-seal) .investor small{font-size:12px}
+ .card>a.shop{margin:0 14px 20px;padding:11px 10px;font-size:12px;gap:6px}
+ .card>a.shop span{font-size:20px}
+}

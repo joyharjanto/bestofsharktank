@@ -456,3 +456,10 @@ body{min-width:0}
 /* Make the product benefits easier to scan. */
 .card .product-benefits{font-size:18px;line-height:1.5}
 @media(max-width:680px){.card .product-benefits{font-size:15px;line-height:1.5}}
+
+/* Let the Amazon action anchor the whole product card. */
+.card,.card.reveal,.card:nth-child(odd){grid-template-rows:auto minmax(0,1fr) auto}
+.card .product-visual{grid-row:1 / 3}
+.card>a.shop{grid-column:1 / -1;grid-row:3;width:100%;margin:0;padding:18px 24px;min-height:64px;font-size:19px;border-radius:0}
+.card>a.shop span{font-size:30px}
+@media(max-width:680px){.card>a.shop{padding:16px 18px;min-height:60px;font-size:17px}.card>a.shop span{font-size:28px}}

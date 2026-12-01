@@ -261,7 +261,6 @@ body{min-width:0}
  .hero .round-link{display:none}
  .hero .burst{width:100px;height:100px;right:0;bottom:4px;top:auto}
  .hero .burst span{font-size:14px}
- .ticker{display:none}
  .catalog{display:block;max-width:1680px;margin:0 auto;border:0}
  .catalog aside{padding:14px 4% 0;border:0;position:sticky;top:72px;z-index:10;background:var(--paper)}
  .side-inner{position:static}
@@ -309,4 +308,21 @@ body{min-width:0}
  .desktop-disclosure a{margin-left:12px;text-underline-offset:3px}
  footer .built-credit{font-size:12px;min-height:0}
  #empty{padding:40px 4%}
+}
+
+/* Browse by Shark, with the original quote marquee above the edit. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalog{display:block}
+.catalog>.feed{min-width:0}
+.tools .desktop-investor{display:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+ html{scroll-padding-top:90px}
+ .ticker{display:block}
+ .tools{padding:24px 4% 22px;align-items:center;gap:24px}
+ .tools .shark-filter{display:flex;flex:1 1 auto;gap:6px;flex-wrap:wrap}
+ .shark-filter button{font-size:13px;padding:8px 12px;min-height:36px;border-color:#b9bbaf}
+ .tools .search{flex:0 1 270px;max-width:270px;min-width:180px}
+}
+@media(max-width:1023px){
+ .tools{padding-top:24px}
 }

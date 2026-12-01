@@ -452,3 +452,7 @@ body{min-width:0}
  .card>a.shop{margin:0 14px 20px;padding:11px 10px;font-size:12px;gap:6px}
  .card>a.shop span{font-size:20px}
 }
+
+/* Make the product benefits easier to scan. */
+.card .product-benefits{font-size:18px;line-height:1.5}
+@media(max-width:680px){.card .product-benefits{font-size:15px;line-height:1.5}}

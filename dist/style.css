@@ -406,3 +406,11 @@ body{min-width:0}
 .card:hover a.shop,.card:focus-within a.shop{box-shadow:3px 3px 0 var(--ink)}
 .card>a.shop:hover,.card>a.shop:focus-visible{background:var(--ink);color:var(--lime);transform:translateY(-2px);box-shadow:3px 5px 0 var(--blue)}
 @media(max-width:680px){.card>a.shark-note{padding:14px 10px}.card .episode-quote p{font-size:15px}}
+
+/* Read each find from photo to description, then its Shark story. */
+.card,.card.reveal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+.card .product-visual{grid-column:1;grid-row:1;height:210px}
+.card .product-copy{grid-column:1;grid-row:2}
+.card>a.shark-note{grid-column:1;grid-row:3;align-self:stretch;justify-content:space-between;gap:14px;padding:16px}
+.card>a.shop{grid-column:1;grid-row:4}
+@media(max-width:680px){.card .product-visual{height:220px}.card>a.shark-note{padding:16px}}

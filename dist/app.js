@@ -8,7 +8,7 @@ const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 products.forEach((p,i)=>{
  const card=document.createElement('article');card.className='card reveal';card.dataset.id=p.id;card.id='product-'+p.id;
  const q=episodeQuotes[p.id];
- card.innerHTML=`<a class="product-link" href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener" aria-label="${p.name} — Shop on Amazon"><div class="product-visual" style="--bg:${p.bg}"><img src="${p.image}" alt="${p.name} product" ${i>1?'loading="lazy"':''}></div><h3>${p.name}</h3><p class="card-description">${p.description}</p></a><a class="shark-note" href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener" aria-label="Shop ${p.name} on Amazon"><div class="investor"><span class="shark-badges">${p.sharkLabel==='SHARK TANK LOSS' ? `<span class="shark-seal sad-shark-seal"><span class="shark-seal-photo"><img src="assets/sad-shark.png" alt="Sad shark" loading="lazy"></span><span class="seal-glint" aria-hidden="true"></span></span>` : p.sharks.map(name=>`<span class="shark-seal" title="${escapeHtml(name)}"><span class="shark-seal-photo"><img src="${sharkPhotos[name]}" alt="${escapeHtml(name)}" loading="lazy"></span><span class="seal-glint" aria-hidden="true"></span></span>`).join('')}</span><div class="investor-name"><small>${escapeHtml(p.sharkLabel || (p.sharks.length>1?'THE INVESTING SHARKS':'THE INVESTING SHARK'))}</small><strong>${escapeHtml(p.shark)}</strong></div></div>${q ? `<blockquote class="episode-quote"><p>“${escapeHtml(q.text)}”</p></blockquote>` : `<p class="tank-story">${escapeHtml(p.story)}</p>`}</a><a class="shop" href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener" aria-label="Shop ${p.name} on Amazon">Shop on Amazon <span>↗</span></a>`;
+ card.innerHTML=`<a class="product-link" href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener" aria-label="${p.name} — Shop on Amazon"><div class="product-visual" style="--bg:${p.bg}"><img src="${p.image}" alt="${p.name} product" ${i>1?'loading="lazy"':''}></div><h3>${p.name}</h3><p class="card-description">${p.description}</p></a><a class="shark-note" href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener" aria-label="Shop ${p.name} on Amazon"><div class="investor"><span class="shark-badges">${p.sharkLabel==='SHARK TANK LOSS' ? `<span class="shark-seal sad-shark-seal"><span class="shark-seal-photo"><img src="assets/sad-shark.png" alt="Sad shark" loading="lazy"></span><span class="seal-glint" aria-hidden="true"></span></span>` : p.sharks.map(name=>`<span class="shark-seal" title="${escapeHtml(name)}"><span class="shark-seal-photo"><img src="${sharkPhotos[name]}" alt="${escapeHtml(name)}" loading="lazy"></span><span class="seal-glint" aria-hidden="true"></span></span>`).join('')}</span><div class="investor-name"><small>${escapeHtml(p.sharkLabel || (p.sharks.length>1?'THE INVESTING SHARKS':'THE INVESTING SHARK'))}</small><strong>${escapeHtml(p.shark)}</strong></div></div>${q ? `<blockquote class="episode-quote"><p>“${escapeHtml(q.text)}”</p></blockquote>` : `<p class="tank-story">${escapeHtml(p.story)}</p>`}</a>`;
  grid.append(card);
 });
 document.querySelectorAll('[data-category]').forEach(button=>{const total=products.filter(p=>button.dataset.category==='All'||p.category===button.dataset.category).length;button.querySelector('span').textContent=String(total).padStart(2,'0')});
@@ -30,32 +30,6 @@ function sparkleBurst(card,x,y){
  card.append(burst);setTimeout(()=>burst.remove(),900);
 }
 document.querySelectorAll('.card').forEach(card=>{let lastBurst=0;card.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const now=Date.now();if(now-lastBurst<1300)return;lastBurst=now;const visual=card.querySelector('.product-visual');sparkleBurst(card,visual.offsetLeft+visual.offsetWidth-24,visual.offsetTop+26)});card.querySelectorAll('a').forEach(link=>link.addEventListener('pointerdown',e=>{const box=card.getBoundingClientRect();sparkleBurst(card,e.clientX-box.left,e.clientY-box.top)}));});
-
-// Trigger once on approach, then rearm after the pointer leaves the button area.
-if(typeof matchMedia==='function' && matchMedia('(hover: hover) and (pointer: fine)').matches){
- const shopButtons=Array.from(document.querySelectorAll('.card a.shop'));
- const bounceState=new WeakMap();let bounceFrame=0,nearbyPointer=null;
- function checkNearbyButtons(){
-  bounceFrame=0;if(!nearbyPointer || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const {x,y}=nearbyPointer;
-  shopButtons.forEach(button=>{
-   const box=button.getBoundingClientRect();if(box.width===0 || box.height===0)return;
-   const dx=Math.max(box.left-x,0,x-box.right),dy=Math.max(box.top-y,0,y-box.bottom);
-   const distance=Math.hypot(dx,dy);let state=bounceState.get(button);
-   if(!state){state={armed:true,last:0};bounceState.set(button,state)}
-   if(distance>105)state.armed=true;
-   if(distance<=65 && state.armed && Date.now()-state.last>1100){
-    state.armed=false;state.last=Date.now();button.classList.remove('nearby-bounce');
-    void button.offsetWidth;button.classList.add('nearby-bounce');
-   }
-  });
- }
- function scheduleNearbyCheck(){if(!bounceFrame)bounceFrame=requestAnimationFrame(checkNearbyButtons)}
- document.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;nearbyPointer={x:event.clientX,y:event.clientY};scheduleNearbyCheck()},{passive:true});
- addEventListener('scroll',scheduleNearbyCheck,{passive:true});
- document.addEventListener('pointerleave',()=>{nearbyPointer=null;shopButtons.forEach(button=>{const state=bounceState.get(button);if(state)state.armed=true})});
- shopButtons.forEach(button=>button.addEventListener('animationend',event=>{if(event.animationName==='nearby-bounce')button.classList.remove('nearby-bounce')}));
-}
 
 // Reuse the existing filters and analytics for the compact desktop selector.
 const compactSharkSelect=document.querySelector('#compact-shark');

@@ -57,6 +57,16 @@ if(typeof matchMedia==='function' && matchMedia('(hover: hover) and (pointer: fi
  shopButtons.forEach(button=>button.addEventListener('animationend',event=>{if(event.animationName==='nearby-bounce')button.classList.remove('nearby-bounce')}));
 }
 
+// Reuse the existing filters and analytics for the compact desktop selector.
+const compactSharkSelect=document.querySelector('#compact-shark');
+if(compactSharkSelect){
+ compactSharkSelect.addEventListener('change',()=>{
+  const button=Array.from(document.querySelectorAll('[data-shark]')).find(button=>button.dataset.shark===compactSharkSelect.value);
+  if(button)button.click();
+ });
+ document.querySelectorAll('[data-shark]').forEach(button=>button.addEventListener('click',()=>{compactSharkSelect.value=button.dataset.shark}));
+}
+
 // Product analytics. A blocked analytics script never prevents shopping.
 if (typeof window !== 'undefined' && window.posthog) {
  const analyticsProducts = new Map(products.map(product => [product.id, product]));

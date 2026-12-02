@@ -1,10 +1,50 @@
 # Shark Tank holiday gift guide
 
-> Christmas gifts, stocking stuffer ideas, kitchen gifts, cozy gifts, and practical presents from brands featured on Shark Tank.
+> Christmas gift ideas for your husband, wife, boyfriend, or girlfriend, plus last-minute Christmas gifts, stocking stuffers, and practical presents from brands featured on Shark Tank.
 
 As an Amazon Associate I earn from qualifying purchases. Best of Shark Tank is an independent affiliate edit, not a retailer or an official Shark Tank store. Check Amazon for current prices, stock, delivery dates, sizes, and kit contents.
 
 These are ideas based on product type and intended use, not a hands-on test or a ranked best-products list. Some products are later releases from a brand that appeared on the show.
+
+## Christmas gift ideas for your husband
+
+Looking for a Christmas gift for your husband? Start with something he already enjoys. For a home cook who likes to plan ahead, Souper Cubes makes a practical meal-prep gift. Drop Stop suits someone bothered by things slipping between car seats; PhoneSoap is an option for a phone-and-gadget enthusiast. Compare these gifts for him by routine, rather than buying a novelty he will never use.
+
+- [SOUPER CUBES](https://thebestofsharktank.com/guide/#souper): A little freezer organization. A lot of future-you gratitude.
+- [DROP STOP](https://thebestofsharktank.com/guide/#drop): For the things that always disappear between your car seats.
+- [PHONESOAP 3](https://thebestofsharktank.com/guide/#phonesoap): A charging break with a clean twist. Give your phone its own little spa.
+
+## Christmas gift ideas for your wife
+
+A Christmas gift for your wife can be a small invitation to do more of what she loves. Consider The Woobles if she wants to try crochet, The Comfy for cozy movie nights, or the Glow Recipe travel-size duo if it fits her existing skincare preferences. These gifts for her work best when you choose around her interests and what she already owns.
+
+- [THE WOOBLES](https://thebestofsharktank.com/guide/#woobles): Your next tiny obsession. Crochet a penguin, one happy stitch at a time.
+- [THE COMFY](https://thebestofsharktank.com/guide/#comfy): Your staying-in era has a uniform. This is it.
+- [GLOW RECIPE](https://thebestofsharktank.com/guide/#glowrecipe): The Glass Skin Essentials duo: a little watermelon-powered ritual for your skincare shelf.
+
+## Christmas gift ideas for your boyfriend
+
+Need a Christmas gift for your boyfriend that feels useful and personal? Bala Bangles can suit someone who already enjoys adding resistance to movement. The Comfy is a wearable-blanket option for staying in together, while Drop Stop is a practical car accessory. Check the exact weight, fit, and compatibility before choosing.
+
+- [BALA BANGLES](https://thebestofsharktank.com/guide/#bala): A little extra weight. A very good reason to move.
+- [THE COMFY](https://thebestofsharktank.com/guide/#comfy): Your staying-in era has a uniform. This is it.
+- [DROP STOP](https://thebestofsharktank.com/guide/#drop): For the things that always disappear between your car seats.
+
+## Christmas gift ideas for your girlfriend
+
+For a Christmas gift for your girlfriend, think about a hobby, an outing, or a favorite daily ritual. The Woobles offers a beginner crochet project, Sand Cloud is a towel option for beach trips, and Glow Recipe has a small toner-and-serum kit for someone who already likes the brand. A product tied to a shared plan can make the gift feel more personal.
+
+- [THE WOOBLES](https://thebestofsharktank.com/guide/#woobles): Your next tiny obsession. Crochet a penguin, one happy stitch at a time.
+- [SAND CLOUD](https://thebestofsharktank.com/guide/#sand): A towel, a little sunshine, and absolutely nowhere to be.
+- [GLOW RECIPE](https://thebestofsharktank.com/guide/#glowrecipe): The Glass Skin Essentials duo: a little watermelon-powered ritual for your skincare shelf.
+
+## Last-minute Christmas gift ideas
+
+Shopping late? Make a short list of gifts that match a routine you already know: Bombas for an everyday wardrobe upgrade, Polygons for a home cook, or The Comfy for someone who loves staying in. Open each Amazon listing, select the exact variant, and check the delivery date for the recipient’s address before ordering. Being listed here does not mean it is in stock or will arrive before Christmas. If shipping is too late, consider a locally collected gift or a shared experience instead.
+
+- [BOMBAS](https://thebestofsharktank.com/guide/#bombas): The small wardrobe detail that deserves a little more attention.
+- [POLYGONS](https://thebestofsharktank.com/guide/#polygons): Measuring spoons with a clever fold. More room for the good stuff.
+- [THE COMFY](https://thebestofsharktank.com/guide/#comfy): Your staying-in era has a uniform. This is it.
 
 ## Small gift ideas and stocking stuffers
 
